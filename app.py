@@ -71,7 +71,7 @@ if st.button("Suggest tags", type="primary"):
         thr = None if use_tuned else manual_thr
         results = {key: tagger.suggest(title, abstract, top_k, thr) for key, tagger in taggers.items()}
         cols = st.columns(len(taggers))
-        for col, (key, tags) in zip(cols, results.items()):
+        for col, (key, tags) in zip(cols, results.items(), strict=True):
             with col:
                 st.subheader(taggers[key].name)
                 chips(tags)

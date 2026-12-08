@@ -29,13 +29,13 @@ from shared.metrics import evaluate, per_tag_table, predict_from_probs, print_me
 
 
 def texts(df):
-    return [combine(t, a) for t, a in zip(df["title"], df["abstract"])]
+    return [combine(t, a) for t, a in zip(df["title"], df["abstract"], strict=True)]
 
 
 def top_terms(vectorizer, clf, labels, n=12):
     vocab = np.array(vectorizer.get_feature_names_out())
     lines = []
-    for tag, est in zip(labels, clf.estimators_):
+    for tag, est in zip(labels, clf.estimators_, strict=True):
         if not hasattr(est, "coef_"):
             continue
         best = np.argsort(est.coef_[0])[::-1][:n]

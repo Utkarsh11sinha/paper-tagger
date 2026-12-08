@@ -110,7 +110,7 @@ and run `python data_prep/prepare_data.py --kaggle-csv arxiv_data.csv`.
 ```bash
 python ml_model/train.py      # Model 1: a few minutes on any CPU
 python dl_model/train.py      # Model 2: GPU recommended
-python compare.py                   # side-by-side test metrics -> reports/comparison.md
+python compare.py             # side-by-side test metrics -> reports/comparison.md
 ```
 
 `dl_model/train.py` options:
