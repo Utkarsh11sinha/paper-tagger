@@ -84,15 +84,22 @@ Then start whichever you need:
 | Web app | `streamlit run app.py` | http://localhost:8501 |
 | Command line | `python suggest_tags.py --title "..." --abstract "..."` | prints tags |
 
-### Web app: Single and Batch
+### Web app: Single, Batch and Models
 
-Pick the dataset (arXiv papers or Stack Overflow questions) in the sidebar, then:
+Pick **Research paper** or **Programming question** at the top of the page, then:
 
-- **Single** tab: type one title (and an abstract for papers) and click **Suggest tags**.
+- **Single** tab: type a title (and an abstract for papers) and press **Enter**, or click one of the
+  example buttons. Each model shows its top tag and confidence, tags both models agree on are
+  highlighted, and a chart compares the two models' confidence for every tag. Recent searches are kept.
 - **Batch** tab: tag up to 2,000 at once. Upload a CSV with a `title` column (optionally `abstract`),
   or paste one title per line, click **Tag all**, then **Download results (CSV)**. If the CSV also has
   the real tags (a `tags` column, or the Stack Overflow export format `post_id, tag_name, title`),
-  the app shows how often each model's top tag was correct. About 20 seconds for 2,000 questions on a CPU.
+  the app shows how often each model's top tag was correct. Search and filter the results, and see a chart
+  of the most common tags. About 20 seconds for 2,000 questions on a CPU.
+- **Models** tab: the test-set scores of both models as a chart and a table.
+
+Settings (number of tags, confidence threshold, chart on/off) are in the sidebar, which starts closed:
+open it with the **»** button at the top left.
 
 ---
 
