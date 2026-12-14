@@ -1,0 +1,47 @@
+{
+  "version": "v1",
+  "created": "2026-11-25T20:18:00",
+  "model": "TF-IDF + OneVsRest LogisticRegression",
+  "hyperparameters": {
+    "C": 4.0,
+    "c_grid": [
+      1.0,
+      4.0,
+      10.0
+    ],
+    "max_features": 50000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 0.9,
+    "sublinear_tf": true,
+    "solver": "liblinear"
+  },
+  "threshold": 0.25,
+  "val_metrics": {
+    "micro_f1": 0.6591120769947222,
+    "threshold": 0.25
+  },
+  "test_metrics": {
+    "threshold": 0.25,
+    "micro_f1": 0.6658139772843549,
+    "macro_f1": 0.6504884407531517,
+    "samples_f1": 0.6794268296753482,
+    "micro_precision": 0.6418425724995068,
+    "micro_recall": 0.6916454081632653,
+    "hamming_loss": 0.031217740393806155,
+    "precision@1": 0.8203020691871643,
+    "precision@3": 0.47741031646728516,
+    "recall@3": 0.8487414717674255,
+    "exact_match": 0.3041483463964825
+  },
+  "data": {
+    "train_papers": 41849,
+    "val_papers": 5231,
+    "test_papers": 5231,
+    "tags": 40
+  },
+  "notes": "Initial model (trained 2026-11-25)."
+}

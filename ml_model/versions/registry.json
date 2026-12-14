@@ -1,0 +1,12 @@
+{
+  "production": "v1",
+  "promotion_metric": "validation micro_f1",
+  "versions": {
+    "v1": {
+      "created": "2026-11-25T20:18:00",
+      "val_micro_f1": 0.659112,
+      "test_micro_f1": 0.6658,
+      "notes": "Initial model (trained 2026-11-25)."
+    }
+  }
+}

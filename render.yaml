@@ -1,0 +1,36 @@
+# Render Blueprint: Render dashboard -> New -> Blueprint -> pick this GitHub repo.
+# It creates two web services from the same Dockerfile: the REST API and the web app.
+# Delete the one you don't need.
+#
+# MEMORY: the free plan has 512 MB. The two ML models (both datasets) use ~200 MB, but
+# BERT needs ~350 MB more, so on the free plan TAGGER_MODELS=ml serves the ML models only.
+# To serve everything (both models, both datasets, ~700 MB), change `plan: free` to
+# `plan: standard` (2 GB) and delete the TAGGER_MODELS lines.
+# Middle option on the free plan, both models for one dataset (~450-600 MB, may run out of memory):
+#   TAGGER_DATASETS=stackoverflow and no TAGGER_MODELS.
+services:
+  - type: web
+    name: paper-tagger-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP
+        value: api
+      - key: TAGGER_MODELS
+        value: ml
+
+  - type: web
+    name: paper-tagger-app
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: APP
+        value: streamlit
+      - key: TAGGER_MODELS
+        value: ml

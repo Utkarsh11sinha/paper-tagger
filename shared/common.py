@@ -5,21 +5,24 @@ import re
 import numpy as np
 import pandas as pd
 
-from shared.config import LABELS_PATH, PROCESSED_DIR
+from shared.config import DEFAULT_DATASET, DATASETS, processed_dir
 
 _MATH_RE = re.compile(r"\$[^$]*\$")
 _WS_RE = re.compile(r"\s+")
 
 
-def clean_text(text: str) -> str:
-    """Light cleaning: drop inline LaTeX math, collapse whitespace."""
-    text = _MATH_RE.sub(" ", str(text or ""))
+def clean_text(text: str, strip_math: bool = True) -> str:
+    """Light cleaning: drop inline LaTeX math (papers only), collapse whitespace."""
+    text = str(text or "")
+    if strip_math:
+        text = _MATH_RE.sub(" ", text)
     return _WS_RE.sub(" ", text).strip()
 
 
-def combine(title: str, abstract: str) -> str:
+def combine(title: str, abstract: str, strip_math: bool = True) -> str:
     """Single text field used by the TF-IDF model."""
-    return f"{clean_text(title)}. {clean_text(abstract)}"
+    title, abstract = clean_text(title, strip_math), clean_text(abstract, strip_math)
+    return f"{title}. {abstract}" if abstract else title
 
 
 def get_device():
@@ -42,15 +45,24 @@ def amp_context(device, enabled: bool):
     return contextlib.nullcontext()
 
 
-def load_split(name: str) -> pd.DataFrame:
-    path = PROCESSED_DIR / f"{name}.jsonl"
+def strips_math(dataset: str = DEFAULT_DATASET) -> bool:
+    return DATASETS[dataset]["strip_math"]
+
+
+def load_split(name: str, dataset: str = DEFAULT_DATASET) -> pd.DataFrame:
+    path = processed_dir(dataset) / f"{name}.jsonl"
     if not path.exists():
-        raise SystemExit(f"{path} not found. Run data_prep/prepare_data.py first.")
-    return pd.read_json(path, lines=True)
+        script = "prepare_data.py" if dataset == "arxiv" else f"prepare_{dataset}.py"
+        raise SystemExit(f"{path} not found. Run data_prep/{script} first.")
+    df = pd.read_json(path, lines=True, dtype={"title": str, "abstract": str})
+    if "abstract" not in df:
+        df["abstract"] = ""
+    df["abstract"] = df["abstract"].fillna("")
+    return df
 
 
-def load_labels() -> list:
-    return json.loads(LABELS_PATH.read_text(encoding="utf-8"))
+def load_labels(dataset: str = DEFAULT_DATASET) -> list:
+    return json.loads((processed_dir(dataset) / "labels.json").read_text(encoding="utf-8"))
 
 
 def binarize(tag_lists, labels) -> np.ndarray:

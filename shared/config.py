@@ -8,18 +8,87 @@ RAW_PATH = DATA_DIR / "raw" / "arxiv_papers.jsonl"
 PROCESSED_DIR = DATA_DIR / "processed"
 LABELS_PATH = PROCESSED_DIR / "labels.json"
 
+# Each model keeps numbered versions (v1, v2, ...) in <model>/versions/, plus a
+# registry.json saying which version is in production. See shared/registry.py.
+
 # Model 1: TF-IDF + Logistic Regression
 ML_DIR = ROOT / "ml_model"
-ML_MODEL_PATH = ML_DIR / "model" / "tfidf_logreg.joblib"
-ML_REPORTS_DIR = ML_DIR / "reports"
+ML_VERSIONS_DIR = ML_DIR / "versions"
+ML_MODEL_FILE = "tfidf_logreg.joblib"
 
 # Model 2: fine-tuned BERT (MiniLM)
 DL_DIR = ROOT / "dl_model"
-BERT_DIR = DL_DIR / "model"
-DL_REPORTS_DIR = DL_DIR / "reports"
+DL_VERSIONS_DIR = DL_DIR / "versions"
+# Training checkpoints (full state for resuming, best/last epoch). Large and not committed.
+DL_CHECKPOINTS_DIR = DL_DIR / "checkpoints"
 
 # Side-by-side comparison of both models
 REPORTS_DIR = ROOT / "reports"
+
+# Datasets. Each dataset has its own processed data, its own versions of both models
+# and its own checkpoints. "arxiv" keeps the original paths, so nothing moves.
+DATASETS = {
+    "arxiv": {
+        "title": "arXiv papers",
+        "description": "Research paper title + abstract -> arXiv subject categories",
+        "text_fields": ("title", "abstract"),
+        "strip_math": True,     # remove inline LaTeX ($...$) from paper text
+    },
+    "stackoverflow": {
+        "title": "Stack Overflow questions",
+        "description": "Programming question title -> Stack Overflow tags",
+        "text_fields": ("title",),
+        "strip_math": False,    # "$" is meaningful in code (PHP variables, jQuery, shell)
+    },
+}
+DEFAULT_DATASET = "arxiv"
+STACKOVERFLOW_CSV = DATA_DIR / "stackoverflow" / "stackoverflow_posts.csv"
+
+
+MODEL_KEYS = ("ml", "dl")
+
+
+def _env_choice(name: str, allowed) -> tuple:
+    """Comma-separated environment setting, e.g. TAGGER_DATASETS=stackoverflow. Empty = all."""
+    import os
+    raw = [v.strip() for v in os.environ.get(name, "").split(",") if v.strip()]
+    bad = [v for v in raw if v not in allowed]
+    if bad:
+        raise SystemExit(f"{name}: unknown value(s) {', '.join(bad)} (allowed: {', '.join(allowed)})")
+    return tuple(v for v in allowed if v in raw) if raw else tuple(allowed)
+
+
+# What a server (API or web app) loads. Lets a small machine, such as a 512 MB
+# Render instance, serve just part of the project. Default: everything.
+#   TAGGER_DATASETS=stackoverflow      TAGGER_MODELS=ml
+ENABLED_DATASETS = _env_choice("TAGGER_DATASETS", tuple(DATASETS))
+ENABLED_MODELS = _env_choice("TAGGER_MODELS", MODEL_KEYS)
+
+
+def check_dataset(dataset: str) -> str:
+    if dataset not in DATASETS:
+        raise ValueError(f"unknown dataset '{dataset}' (use one of: {', '.join(DATASETS)})")
+    return dataset
+
+
+def processed_dir(dataset: str = DEFAULT_DATASET) -> Path:
+    check_dataset(dataset)
+    return PROCESSED_DIR if dataset == "arxiv" else DATA_DIR / dataset / "processed"
+
+
+def ml_versions_dir(dataset: str = DEFAULT_DATASET) -> Path:
+    check_dataset(dataset)
+    return ML_VERSIONS_DIR if dataset == "arxiv" else ML_DIR / f"versions_{dataset}"
+
+
+def dl_versions_dir(dataset: str = DEFAULT_DATASET) -> Path:
+    check_dataset(dataset)
+    return DL_VERSIONS_DIR if dataset == "arxiv" else DL_DIR / f"versions_{dataset}"
+
+
+def dl_checkpoints_dir(dataset: str = DEFAULT_DATASET) -> Path:
+    check_dataset(dataset)
+    return DL_CHECKPOINTS_DIR if dataset == "arxiv" else DL_CHECKPOINTS_DIR / dataset
 
 SEED = 42
 

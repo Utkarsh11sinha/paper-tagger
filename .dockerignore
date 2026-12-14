@@ -1,6 +1,26 @@
+# Keep the image small: only code and the trained model versions go in.
 .git
+.gitattributes
 .venv
 venv
-data
+env
 __pycache__
 *.pyc
+.ruff_cache
+.pytest_cache
+.ipynb_checkpoints
+.vscode
+.idea
+
+# Training data and checkpoints (large, not needed to serve the models)
+data
+dl_model/checkpoints
+
+# Not needed at runtime
+tests
+huggingface/build
+paper_tagger
+*.zip
+*.log
+.env
+.streamlit/secrets.toml

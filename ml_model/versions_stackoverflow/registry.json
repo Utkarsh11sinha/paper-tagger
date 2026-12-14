@@ -1,0 +1,12 @@
+{
+  "production": "v1",
+  "promotion_metric": "validation micro_f1",
+  "versions": {
+    "v1": {
+      "created": "2026-12-14T20:31:14",
+      "val_micro_f1": 0.524976,
+      "test_micro_f1": 0.537402,
+      "notes": "Stack Overflow titles, 50 tags"
+    }
+  }
+}

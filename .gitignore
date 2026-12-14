@@ -1,4 +1,4 @@
-# Downloaded data (re-create with fetch_arxiv.py). Trained models in models/ ARE committed.
+# Downloaded data (re-create with fetch_arxiv.py). Model versions in */versions/ ARE committed.
 data/
 
 # Python / environments
@@ -18,3 +18,9 @@ Thumbs.db
 # Secrets
 .env
 .streamlit/secrets.toml
+
+# Hugging Face upload staging (built by huggingface/publish.py)
+huggingface/build/
+
+# Training checkpoints (large; finished models are saved as versions)
+dl_model/checkpoints/

@@ -1,0 +1,165 @@
+{
+  "version": "v1",
+  "created": "2026-12-14T20:46:25",
+  "model": "sentence-transformers/all-MiniLM-L6-v2 (fine-tuned)",
+  "dataset": "stackoverflow",
+  "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "hyperparameters": {
+    "epochs": 20,
+    "lr": 0.0001,
+    "head_lr": 0.001,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "max_len": 64,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "patience": 4,
+    "fp16": false
+  },
+  "best_epoch": 10,
+  "epochs_run": 14,
+  "stopped_early": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2782,
+      "val_micro_f1": 0.1422,
+      "val_threshold": 0.075,
+      "seconds": 45,
+      "best": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.12,
+      "val_micro_f1": 0.3451,
+      "val_threshold": 0.15,
+      "seconds": 64,
+      "best": true
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0901,
+      "val_micro_f1": 0.4925,
+      "val_threshold": 0.275,
+      "seconds": 45,
+      "best": true
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0676,
+      "val_micro_f1": 0.517,
+      "val_threshold": 0.3,
+      "seconds": 46,
+      "best": true
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0535,
+      "val_micro_f1": 0.5532,
+      "val_threshold": 0.475,
+      "seconds": 47,
+      "best": true
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0437,
+      "val_micro_f1": 0.5655,
+      "val_threshold": 0.425,
+      "seconds": 42,
+      "best": true
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0354,
+      "val_micro_f1": 0.5815,
+      "val_threshold": 0.375,
+      "seconds": 45,
+      "best": true
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.029,
+      "val_micro_f1": 0.5681,
+      "val_threshold": 0.5,
+      "seconds": 45,
+      "best": false
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0238,
+      "val_micro_f1": 0.5696,
+      "val_threshold": 0.375,
+      "seconds": 44,
+      "best": false
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0198,
+      "val_micro_f1": 0.5869,
+      "val_threshold": 0.375,
+      "seconds": 43,
+      "best": true
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0162,
+      "val_micro_f1": 0.576,
+      "val_threshold": 0.475,
+      "seconds": 42,
+      "best": false
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.013,
+      "val_micro_f1": 0.5828,
+      "val_threshold": 0.5,
+      "seconds": 42,
+      "best": false
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.011,
+      "val_micro_f1": 0.5814,
+      "val_threshold": 0.25,
+      "seconds": 41,
+      "best": false
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0094,
+      "val_micro_f1": 0.5792,
+      "val_threshold": 0.4,
+      "seconds": 41,
+      "best": false
+    }
+  ],
+  "threshold": 0.375,
+  "val_metrics": {
+    "micro_f1": 0.5868945868945868,
+    "threshold": 0.375
+  },
+  "test_metrics": {
+    "threshold": 0.375,
+    "micro_f1": 0.6171003717472119,
+    "macro_f1": 0.5551736355624121,
+    "samples_f1": 0.6267361111111112,
+    "micro_precision": 0.6613545816733067,
+    "micro_recall": 0.578397212543554,
+    "hamming_loss": 0.021458333333333333,
+    "precision@1": 0.7161458134651184,
+    "precision@3": 0.359375,
+    "recall@3": 0.7496092915534973,
+    "exact_match": 0.4192708333333333
+  },
+  "data": {
+    "dataset": "stackoverflow",
+    "train_papers": 3079,
+    "val_papers": 384,
+    "test_papers": 384,
+    "tags": 50
+  },
+  "device": "cpu",
+  "training_run": "run-20261214-203527",
+  "training_minutes": 10.9,
+  "notes": "Stack Overflow titles, 50 tags, CPU"
+}

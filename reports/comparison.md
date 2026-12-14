@@ -1,6 +1,6 @@
-# Test-set comparison
+# Test-set comparison: arXiv papers (production versions)
 
-| Metric | TF-IDF + OneVsRest LogisticRegression | sentence-transformers/all-MiniLM-L6-v2 (fine-tuned) |
+| Metric | TF-IDF + OneVsRest LogisticRegression (v1) | sentence-transformers/all-MiniLM-L6-v2 (fine-tuned) (v1) |
 |---|---:|---:|
 | Micro F1 | 0.6658 | 0.6274 |
 | Macro F1 | 0.6505 | 0.5277 |
